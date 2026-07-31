@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+  <title>Gustavo Chávez — Diseñador</title>
+  <meta
+    name="description"
+    content="Diseñador gráfico e industrial. Enlaces, portafolio y currículum de Gustavo Chávez."
+  />
+
+  <meta property="og:title" content="Gustavo Chávez — Diseñador" />
+  <meta
+    property="og:description"
+    content="Diseño gráfico, industrial, interfaces, identidad y prototipado."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#08111f" />
+
+  <style>
+    :root {
+      --background: #08111f;
+      --background-soft: #0d1828;
+      --surface: #101d30;
+      --surface-hover: #14243a;
+      --text: #f4f7fb;
+      --muted: #9ca9bb;
+      --line: rgba(255, 255, 255, 0.09);
+      --blue: #4c8dff;
+      --blue-soft: rgba(76, 141, 255, 0.16);
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+      --radius: 18px;
+      --max-width: 560px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(76, 141, 255, 0.16), transparent 30rem),
+        linear-gradient(180deg, var(--background-soft) 0%, var(--background) 38%);
+      color: var(--text);
+      font-family:
+        Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding:
+        max(38px, env(safe-area-inset-top))
+        20px
+        max(34px, env(safe-area-inset-bottom));
+    }
+
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10px 0 30px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 112px;
+      height: 112px;
+      padding: 4px;
+      border: 1px solid rgba(76, 141, 255, 0.34);
+      border-radius: 50%;
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 8px rgba(76, 141, 255, 0.05);
+    }
+
+    .avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      object-fit: cover;
+      background: #17263b;
+    }
+
+    h1 {
+      margin: 24px 0 0;
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 760;
+      letter-spacing: -0.055em;
+      line-height: 1;
+    }
+
+    .role {
+      margin: 10px 0 0;
+      color: var(--blue);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.035em;
+    }
+
+    .description {
+      max-width: 450px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .links {
+      display: grid;
+      gap: 11px;
+    }
+
+    .link-card {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      min-height: 74px;
+      padding: 14px 17px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(16, 29, 48, 0.9);
+      text-decoration: none;
+      transition:
+        transform 170ms ease,
+        background 170ms ease,
+        border-color 170ms ease,
+        box-shadow 170ms ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(76, 141, 255, 0.32);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .link-card:active {
+      transform: scale(0.985);
+    }
+
+    .link-card:focus-visible {
+      outline: 3px solid rgba(76, 141, 255, 0.36);
+      outline-offset: 3px;
+    }
+
+    .link-card.featured {
+      border-color: rgba(76, 141, 255, 0.34);
+      background:
+        linear-gradient(110deg, rgba(76, 141, 255, 0.2), rgba(16, 29, 48, 0.96));
+    }
+
+    .icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--muted);
+    }
+
+    .featured .icon {
+      border-color: rgba(76, 141, 255, 0.28);
+      background: rgba(76, 141, 255, 0.11);
+      color: var(--blue);
+    }
+
+    .icon svg {
+      width: 21px;
+      height: 21px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .link-title {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.018em;
+    }
+
+    .link-subtitle {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.3;
+    }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 1rem;
+      transition: transform 170ms ease, color 170ms ease;
+    }
+
+    .link-card:hover .arrow {
+      transform: translateX(3px);
+      color: var(--blue);
+    }
+
+
+    .contact-panel {
+      display: grid;
+      gap: 10px;
+      max-height: 0;
+      margin-top: -2px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition:
+        max-height 220ms ease,
+        opacity 180ms ease,
+        transform 180ms ease,
+        margin 180ms ease;
+    }
+
+    .contact-panel.is-open {
+      max-height: 180px;
+      margin-top: 1px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-option {
+      display: grid;
+      grid-template-columns: 40px 1fr auto;
+      align-items: center;
+      gap: 13px;
+      min-height: 66px;
+      padding: 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(10, 20, 34, 0.76);
+      text-decoration: none;
+      transition:
+        background 170ms ease,
+        border-color 170ms ease,
+        transform 170ms ease;
+    }
+
+    .contact-option:hover {
+      transform: translateY(-1px);
+      border-color: rgba(76, 141, 255, 0.28);
+      background: rgba(18, 34, 55, 0.95);
+    }
+
+    .contact-option .icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+    }
+
+    .contact-toggle {
+      width: 100%;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .contact-toggle .arrow {
+      transition: transform 180ms ease, color 170ms ease;
+    }
+
+    .contact-toggle[aria-expanded="true"] .arrow {
+      transform: rotate(90deg);
+      color: var(--blue);
+    }
+
+    .footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #758296;
+      font-size: 0.76rem;
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    @media (min-width: 640px) {
+      .page {
+        padding-top: 64px;
+      }
+
+      .profile {
+        padding-bottom: 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <header class="profile">
+      <div class="avatar">
+        <img
+          src="foto-perfil.jpg"
+          alt="Fotografía de Gustavo Chávez"
+        />
+      </div>
+
+      <h1>Gustavo Chávez</h1>
+      <p class="role">Diseñador gráfico e industrial</p>
+
+      <p class="description">
+        Diseño identidades, interfaces, publicaciones y experiencias digitales.
+        Desarrollo proyectos que conectan diseño, tecnología y prototipado.
+      </p>
+    </header>
+
+    <section class="links" aria-label="Enlaces principales">
+      <a
+        class="link-card featured"
+        href="https://TU-PORTAFOLIO.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3.5" y="5" width="17" height="14" rx="3"></rect>
+            <path d="M8 5V3.5h8V5"></path>
+            <path d="M3.5 10.5h17"></path>
+          </svg>
+        </span>
+
+        <span>
+          <span class="link-title">Portafolio</span>
+          <span class="link-subtitle">Selección de proyectos y casos de estudio</span>
+        </span>
+
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        class="link-card"
+        href="https://www.behance.net/gustavochavez12"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5.5h6.2a3.5 3.5 0 0 1 0 7H4z"></path>
+            <path d="M4 12.5h6.9a3.25 3.25 0 0 1 0 6.5H4z"></path>
+            <path d="M15.5 9h5"></path>
+            <path d="M20.5 16.5c-.8 1.7-2 2.5-3.7 2.5-2.4 0-4.3-2-4.3-4.5s1.8-4.5 4.2-4.5c2.6 0 4.1 2.2 4.1 4.6h-8.3"></path>
+          </svg>
+        </span>
+
+        <span>
+          <span class="link-title">Behance</span>
+          <span class="link-subtitle">Proyectos publicados</span>
+        </span>
+
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        class="link-card"
+        href="https://www.instagram.com/TU-USUARIO"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M17.5 6.5h.01"></path>
+          </svg>
+        </span>
+
+        <span>
+          <span class="link-title">Instagram</span>
+          <span class="link-subtitle">Procesos y proyectos recientes</span>
+        </span>
+
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        class="link-card"
+        href="https://www.linkedin.com/in/TU-USUARIO"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <rect x="4" y="9" width="3.5" height="10"></rect>
+            <path d="M5.75 5.2v.1"></path>
+            <path d="M11 19v-5.4a4.1 4.1 0 0 1 8.2 0V19"></path>
+            <path d="M11 9v10"></path>
+          </svg>
+        </span>
+
+        <span>
+          <span class="link-title">LinkedIn</span>
+          <span class="link-subtitle">Perfil profesional y experiencia</span>
+        </span>
+
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a
+        class="link-card"
+        href="https://TU-PAGINA-WEB.com"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18"></path>
+            <path d="M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9"></path>
+            <path d="M12 3C9.5 5.5 8.2 8.5 8.2 12s1.3 6.5 3.8 9"></path>
+          </svg>
+        </span>
+
+        <span>
+          <span class="link-title">Página web</span>
+          <span class="link-subtitle">Información y proyectos personales</span>
+        </span>
+
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+
+
+      <button
+        class="link-card contact-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="contact-options"
+        id="contact-toggle"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 5.5h16v11H8l-4 3z"></path>
+            <path d="M8 9h8"></path>
+            <path d="M8 12.5h5"></path>
+          </svg>
+        </span>
+
+        <span>
+          <span class="link-title">Comunícate conmigo</span>
+          <span class="link-subtitle">WhatsApp o correo electrónico</span>
+        </span>
+
+        <span class="arrow" aria-hidden="true">›</span>
+      </button>
+
+      <div class="contact-panel" id="contact-options">
+        <a
+          class="contact-option"
+          href="https://wa.me/569XXXXXXXX"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 11.5a8 8 0 0 1-11.8 7L4 19.5l1.1-4A8 8 0 1 1 20 11.5z"></path>
+              <path d="M9 8.5c.4 2.4 2.1 4.1 4.5 4.8"></path>
+              <path d="M8.8 8.2 10 7.7"></path>
+              <path d="m13.3 13.3.7-1.1"></path>
+            </svg>
+          </span>
+
+          <span>
+            <span class="link-title">WhatsApp</span>
+            <span class="link-subtitle">Escríbeme directamente</span>
+          </span>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          class="contact-option"
+          href="mailto:TU_CORREO@EJEMPLO.COM"
+        >
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+              <path d="m4.5 7 7.5 6 7.5-6"></path>
+            </svg>
+          </span>
+
+          <span>
+            <span class="link-title">Correo electrónico</span>
+            <span class="link-subtitle">Consultas y colaboraciones</span>
+          </span>
+
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <a
+        class="link-card"
+        href="CV_Gustavo_Chavez.pdf"
+        target="_blank"
+      >
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M7 3h7l4 4v14H7z"></path>
+            <path d="M14 3v5h5"></path>
+            <path d="M9.5 13h5"></path>
+            <path d="M9.5 16h5"></path>
+          </svg>
+        </span>
+
+        <span>
+          <span class="link-title">Currículum</span>
+          <span class="link-subtitle">Formación, experiencia y habilidades</span>
+        </span>
+
+        <span class="arrow" aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <footer class="footer">
+      <p>Concepción, Chile · © <span id="year"></span></p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const contactToggle = document.getElementById("contact-toggle");
+    const contactOptions = document.getElementById("contact-options");
+
+    contactToggle.addEventListener("click", () => {
+      const isOpen = contactToggle.getAttribute("aria-expanded") === "true";
+      contactToggle.setAttribute("aria-expanded", String(!isOpen));
+      contactOptions.classList.toggle("is-open", !isOpen);
+    });
+  </script>
+</body>
+</html>
